@@ -8,7 +8,7 @@ export interface Product {
   name: string;
   description: string;
   price: number;
-  cost: number; // Corregido: NUMERIC(10, 2) cambiado a number
+  cost: number; // NUMERIC(10, 2) cambiado a number
   stock: number;
   eliminado: boolean;
 }

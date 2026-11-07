@@ -8,13 +8,6 @@ export interface Customer {
   phone_number?: string | null;
 }
 
-// Obtener todos los clientes
-// export const getAllCustomers = async (): Promise<Customer[]> => {
-//  const result = await pool.query<Customer>("SELECT * FROM customers ORDER BY id ASC");
-//  return result.rows;
-// };
-//
-
 // Obtener clientes con filtros opcionales de nombre y límites de registros
 export const getAllCustomers = async (
   name?: string,
