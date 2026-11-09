@@ -1,14 +1,15 @@
 // (dia 17) src/routes/product.routes.ts
 import { Router } from 'express';
+import { validateProduct } from '../middlewares/validate-product.js';
 import * as productController from '../controllers/product.controller.js';
 
 const router: ReturnType<typeof Router> = Router();
 
-router.get('/menu', productController.getMenu);
-router.get('/menu/:id', productController.getProduct);
-router.post('/menu', productController.createProduct);
-router.put('/menu/:id', productController.updateProduct);
+router.get('/', productController.getMenu);
+router.get('/:id', productController.getProduct);
+router.post('/', validateProduct, productController.createProduct);
+router.put('/:id', validateProduct, productController.updateProduct);
+router.delete('/:id', productController.deleteProduct);
 
-router.delete('/menu/:id', productController.deleteProduct);
 export default router;
 // fin - src/routes/product.routes.ts

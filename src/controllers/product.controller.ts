@@ -4,9 +4,32 @@ import * as productModel from '../models/product.model.js';
 
 export const getMenu = async (req: Request, res: Response): Promise<void> => {
   /* #swagger.tags = ['Products']
-     #swagger.summary = 'Obtener todos los productos del menú' */
+     #swagger.summary = 'Obtener todos los productos del menú con filtros y paginación'
+     #swagger.parameters['maxPrice'] = { in: 'query', description: 'Precio máximo a filtrar', type: 'number' }
+     #swagger.parameters['page'] = { in: 'query', description: 'Número de página (Por defecto: 1)', type: 'integer' }
+     #swagger.parameters['limit'] = { in: 'query', description: 'Cantidad de productos por página (Por defecto: 1)', type: 'integer' } */
   try {
-    const products = await productModel.getAllProducts();
+    // Extraer Query Strings
+    const { maxPrice, page, limit } = req.query;
+
+    // Conversiones y validaciones de tipos
+    const parsedMaxPrice = maxPrice ? parseFloat(maxPrice as string) : undefined;
+    const parsedPage = page ? parseInt(page as string, 10) : 1;
+    const parsedLimit = limit ? parseInt(limit as string, 10) : 10;
+
+    // Validar que los números de paginación no sean negativos o inválidos
+    if (isNaN(parsedPage) || parsedPage <= 0 || isNaN(parsedLimit) || parsedLimit <= 0) {
+      res.status(400).json({ message: "Los parámetros 'page' y 'limit' deben ser enteros positivos." });
+      return;
+    }
+
+    if (parsedMaxPrice !== undefined && (isNaN(parsedMaxPrice) || parsedMaxPrice < 0)) {
+      res.status(400).json({ message: "El parámetro 'maxPrice' debe ser un número válido positivo." });
+      return;
+    }
+
+    // Llamar al modelo con los parámetros procesados
+    const products = await productModel.getAllProducts(parsedMaxPrice, parsedPage, parsedLimit);
     res.json(products);
   } catch (error) {
     console.error(error);
@@ -75,6 +98,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
     res.status(500).json({ message: 'Error interno del servidor al actualizar el producto.' });
   }
 };
+
 
 export const deleteProduct = async (req: Request, res: Response): Promise<void> => {
   /* #swagger.tags = ['Products'] 

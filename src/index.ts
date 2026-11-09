@@ -3,6 +3,8 @@ import express, { type Request, type Response } from "express";
 import swaggerRouter from "./routes/swagger.router.js";
 
 import productosRouter from "./routes/product.routes.js"; // (dia 17) Importamos el router MVC de productos
+import customerRouter from "./routes/customer.routes.js";
+import salesRouter from "./routes/sale.routes.js"; // (dia 20) Ventas
 
 import cors from "cors"
 import pool from "./config/db.js"; // Importa el pool creado
@@ -16,8 +18,9 @@ app.use(cors());
 
 // Rutas de documentación y API
 app.use("/api/docs", swaggerRouter);
-app.use("/api", productosRouter); // (dia 17) Montamos las rutas estructuradas bajo el prefijo /api
-
+app.use('/api/menu', productosRouter); // 
+app.use('/api/customer', customerRouter); // 
+app.use("/api/sales", salesRouter); 
 
 // Endpoint base de prueba
 app.get("/", (req: Request, res: Response) => {
@@ -33,13 +36,11 @@ app.get("/", (req: Request, res: Response) => {
 // 4. Crea el endpoint GET /api/menu
 // app.get("/api/menu", async (req: Request, res: Response) => {
 //   /*#swagger.tags = ['Menu']*/
-//   try {
+//   try { 
 //     const result = await pool.query("SELECT * FROM products");
 //     res.json(result.rows);
-//   } catch (error) {
-//    console.error("Error al obtener el menú:", error);
-//    res.status(500).json({ error: "Error interno del servidor" });
-//  }
+//   } catch (error) { console.error("Error al obtener el menú:", error);
+//    res.status(500).json({ error: "Error interno del servidor" });  }
 // });
 
 const startServer = async () => {
